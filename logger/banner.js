@@ -62,7 +62,7 @@ function banner(opts = {}) {
         const width  = Math.min(Math.max(opts.width || 64, 40), 96);
         const innerW = width - 2;
 
-        const titleText    = opts.title    || "ST BOT";
+        const titleText    = opts.title    || "KIRUKU BOT";
         const subtitleText = opts.subtitle || "";
         const lines        = opts.lines    || [];
 

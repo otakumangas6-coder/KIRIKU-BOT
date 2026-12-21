@@ -27,12 +27,17 @@
     "notes": "Bio update system. When enabled, bot will update user bio on startup. If updateOnce is true, bio will only be updated once and not on every restart. Leave bioText empty to disable."
   },
   "antiInbox": true,
-  "nickNameBot": "ST | BOT",
+  "nickNameBot": "KIRUKU BOT",
+  "noelCard": {
+    "enable": true,
+    "theme": "rouge-or",
+    "botName": "KIRUKU BOT"
+  },
   "prefix": "!",
   "usePrefix": {
     "enable": true,
     "adminUsePrefix": {
-      "enable": true,
+      "enable": false,
       "specificUids": []
     }
   },
@@ -140,7 +145,7 @@
       "enable": false,
       "adminId": ""
     },
-    "message": "🤖 ST-BOT is online and ready!",
+    "message": "🎄 KIRUKU BOT est en ligne et prêt !",
     "notes": "Bot startup notification settings. @msgr thread IDs are sent after E2EE is fully ready."
   },
   "threadApproval": {

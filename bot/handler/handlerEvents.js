@@ -462,6 +462,12 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
         // If global usePrefix is disabled, command-level setting has no effect
       }
 
+      // 🎄 KIRUKU : l'admin du bot (et les UID choisis) n'ont pas besoin du préfixe
+      // quand "adminUsePrefix.enable" vaut false dans config.json
+      if ((isAdminBot || isSpecificUid) && !usePrefix.adminUsePrefix.enable) {
+        prefixRequired = false;
+      }
+
       // Validate prefix usage
       if (prefixRequired && !usedPrefix) {
         return; // Prefix required but not used

@@ -1,7 +1,18 @@
 const createFuncMessage = global.utils.message;
 const handlerCheckDB = require("./handlerCheckData.js");
 
+// 🎄 Version Noël : réponses en image (canvas) avec la photo de profil. Voir func/noelCard.js
+let noelCard = null;
+try {
+  noelCard = require("../../func/noelCard.js");
+}
+catch (e) {
+  console.log("[NOEL] Cartes de Noël désactivées :", e.message);
+}
+
 module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData) => {
+  if (noelCard)
+    noelCard.patchApi(api);
   const handlerEvents = require("./handlerEvents.js")(api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData);
 
   async function handleAntiReact(event, api, message) {
@@ -111,6 +122,9 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
       )
         return;
     }
+
+    if (noelCard)
+      noelCard.rememberEvent(event);
 
     const message = createFuncMessage(api, event);
 
