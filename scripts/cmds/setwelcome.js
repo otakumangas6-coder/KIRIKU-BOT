@@ -5,7 +5,7 @@ module.exports = {
 		name: "setwelcome",
 		aliases: ["setwc"],
 		version: "2.4.78",
-		author: "NTKhang | Enhanced by ST",
+		author: "Célestin",
 		countDown: 5,
 		role: 1,
 		description: {

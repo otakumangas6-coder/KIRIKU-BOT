@@ -1,10 +1,10 @@
 /**
- * 🎄 KIRUKU BOT - Cartes de Noël
+ * 🎄 KIRIKU BOT - Cartes de Noël
  * Transforme les réponses texte du bot en image (canvas) avec la photo
  * de profil de l'utilisateur. En cas de problème, le bot renvoie le texte normal.
  *
  * Réglages dans config.json :
- *   "noelCard": { "enable": true, "theme": "rouge-or", "botName": "KIRUKU BOT" }
+ *   "noelCard": { "enable": true, "theme": "rouge-or", "botName": "KIRIKU BOT" }
  *   Thèmes : "rouge-or", "nuit-enneigee", "vert-sapin"
  */
 const Canvas = require("canvas");
@@ -18,7 +18,7 @@ try {
 	Canvas.registerFont(path.join(FONT_DIR, "BeVietnamPro-Bold.ttf"), { family: "NoelBold" });
 	Canvas.registerFont(path.join(FONT_DIR, "BeVietnamPro-SemiBold.ttf"), { family: "NoelSemi" });
 	Canvas.registerFont(path.join(FONT_DIR, "BeVietnamPro-Regular.ttf"), { family: "NoelRegular" });
-	Canvas.registerFont(path.join(FONT_DIR, "KirukuStyle.ttf"), { family: "KirukuStyle" });
+	Canvas.registerFont(path.join(FONT_DIR, "KirikuStyle.ttf"), { family: "KirikuStyle" });
 }
 catch (e) { /* polices système utilisées à la place */ }
 
@@ -62,45 +62,45 @@ function getSettings() {
 	return {
 		enable: cfg.enable !== false,
 		theme: THEMES[cfg.theme] ? cfg.theme : "rouge-or",
-		botName: cfg.botName || "KIRUKU BOT",
-		style: cfg.style === "normal" ? "normal" : "kiruku"
+		botName: cfg.botName || "KIRIKU BOT",
+		style: cfg.style === "normal" ? "normal" : "kiriku"
 	};
 }
 
-// Écriture Kiruku : 𝗠𝗔𝗝𝗨𝗦𝗖𝗨𝗟𝗘𝗦 en gras, minuscules stylées (ᥲᑲᥴძᥱ…). Réglage : noelCard.style = "kiruku" ou "normal".
-const KIRUKU_LOWER = Array.from("ᥲᑲᥴძᥱ𝖿gһіȷkᥣmᥒ᥆⍴𝗊rs𝗍ᥙ᥎ᥕ᥊ᥡz");
-function kirukuStyle(text) {
-	if (typeof text !== "string" || getSettings().style !== "kiruku") return text;
+// Écriture Kiriku : 𝗠𝗔𝗝𝗨𝗦𝗖𝗨𝗟𝗘𝗦 en gras, minuscules stylées (ᥲᑲᥴძᥱ…). Réglage : noelCard.style = "kiriku" ou "normal".
+const KIRIKU_LOWER = Array.from("ᥲᑲᥴძᥱ𝖿gһіȷkᥣmᥒ᥆⍴𝗊rs𝗍ᥙ᥎ᥕ᥊ᥡz");
+function kirikuStyle(text) {
+	if (typeof text !== "string" || getSettings().style !== "kiriku") return text;
 	// les liens restent intacts pour rester cliquables
 	return text.split(/((?:https?:\/\/|www\.)\S+)/).map((part, i) => i % 2 ? part : part.replace(/[A-Za-z]/g, c => {
 		const n = c.charCodeAt(0);
-		return n < 91 ? String.fromCodePoint(0x1D5D4 + n - 65) : KIRUKU_LOWER[n - 97];
+		return n < 91 ? String.fromCodePoint(0x1D5D4 + n - 65) : KIRIKU_LOWER[n - 97];
 	})).join("");
 }
 
-/** Applique l'écriture Kiruku à un message qui part en texte (les @mentions restent valides). */
+/** Applique l'écriture Kiriku à un message qui part en texte (les @mentions restent valides). */
 function styleForm(form) {
-	if (getSettings().style !== "kiruku") return form;
-	if (typeof form === "string") return kirukuStyle(form);
+	if (getSettings().style !== "kiriku") return form;
+	if (typeof form === "string") return kirikuStyle(form);
 	if (!form || typeof form !== "object" || typeof form.body !== "string") return form;
-	const out = Object.assign({}, form, { body: kirukuStyle(form.body) });
+	const out = Object.assign({}, form, { body: kirikuStyle(form.body) });
 	if (Array.isArray(form.mentions))
-		out.mentions = form.mentions.map(m => m && typeof m.tag === "string" ? Object.assign({}, m, { tag: kirukuStyle(m.tag) }) : m);
+		out.mentions = form.mentions.map(m => m && typeof m.tag === "string" ? Object.assign({}, m, { tag: kirikuStyle(m.tag) }) : m);
 	return out;
 }
 
-/** Fait dessiner tout le texte d'une image avec l'écriture Kiruku. */
+/** Fait dessiner tout le texte d'une image avec l'écriture Kiriku. */
 function styleCtx(ctx) {
-	if (!ctx || ctx.__kiruku || getSettings().style !== "kiruku") return ctx;
+	if (!ctx || ctx.__kiriku || getSettings().style !== "kiriku") return ctx;
 	const proto = Object.getPrototypeOf(ctx);
 	const desc = Object.getOwnPropertyDescriptor(proto, "font");
-	ctx.__kiruku = true;
+	ctx.__kiriku = true;
 	for (const fn of ["fillText", "strokeText", "measureText"])
-		ctx[fn] = (t, ...args) => proto[fn].call(ctx, kirukuStyle(String(t)), ...args);
+		ctx[fn] = (t, ...args) => proto[fn].call(ctx, kirikuStyle(String(t)), ...args);
 	if (desc && desc.set)
 		Object.defineProperty(ctx, "font", {
 			get: () => desc.get.call(ctx),
-			set: v => desc.set.call(ctx, String(v).replace(/px\s.+$/, 'px "NoelRegular", "KirukuStyle", sans-serif'))
+			set: v => desc.set.call(ctx, String(v).replace(/px\s.+$/, 'px "NoelRegular", "KirikuStyle", sans-serif'))
 		});
 	return ctx;
 }
@@ -622,7 +622,7 @@ async function toNoelForm(form, event) {
 		if (!buffers) return untouched;
 
 		const files = buffers.map((buf, i) => {
-			const file = path.join(os.tmpdir(), `kiruku_noel_${Date.now()}_${Math.random().toString(36).slice(2)}_${i}.png`);
+			const file = path.join(os.tmpdir(), `kiriku_noel_${Date.now()}_${Math.random().toString(36).slice(2)}_${i}.png`);
 			fs.writeFileSync(file, buf);
 			return file;
 		});
@@ -683,7 +683,7 @@ function rememberEvent(event) {
 function patchApi(api) {
 	if (!api || typeof api.sendMessage !== "function" || api.__noelPatched) return api;
 	const send = api.sendMessage.bind(api);
-	// tout ce qui part en texte (sans carte, ou si l'image échoue) utilise l'écriture Kiruku
+	// tout ce qui part en texte (sans carte, ou si l'image échoue) utilise l'écriture Kiriku
 	const original = (form, ...args) => send(styleForm(form), ...args);
 	api.__noelPatched = true;
 	api.sendMessage = async function (form, threadID, callback, replyTo, ...rest) {
@@ -714,7 +714,7 @@ function patchApi(api) {
 }
 
 module.exports = {
-	toNoelForm, createCards, parseBlocks, cleanText, rememberEvent, patchApi, THEMES, kirukuStyle, styleForm, styleCtx,
+	toNoelForm, createCards, parseBlocks, cleanText, rememberEvent, patchApi, THEMES, kirikuStyle, styleForm, styleCtx,
 	// outils partagés avec les jeux (func/noelGames.js)
 	Canvas, getSettings, loadAvatar, loadName, wrapText, roundRect, drawBackground, drawSantaHat, fitText, rng
 };

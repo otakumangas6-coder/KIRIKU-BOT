@@ -8,7 +8,7 @@ module.exports = {
 	config: {
 		name: "checkOverdueLoans",
 		version: "2.4.71",
-		author: "ST BOT",
+		author: "Célestin",
 		category: "events",
 		description: {
 			en: "Automatically ban users with overdue loans"

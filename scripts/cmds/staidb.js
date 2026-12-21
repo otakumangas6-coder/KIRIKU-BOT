@@ -3,7 +3,7 @@ module.exports = {
 		name: "staidb",
 		aliases: [],
 		version: "2.4.75",
-		author: "ST | Sheikh Tamim",
+		author: "Célestin",
 		countDown: 5,
 		role: 0,
 		description: "View STAI command/event generation history",

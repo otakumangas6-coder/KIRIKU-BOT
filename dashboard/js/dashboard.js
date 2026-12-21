@@ -1,5 +1,5 @@
 /* ============================================================
-   KIRUKU BOT v2.4.79 — Dashboard frontend
+   KIRIKU BOT v2.4.79 — Dashboard frontend
    ============================================================ */
 
 const $  = (s, r = document) => r.querySelector(s);

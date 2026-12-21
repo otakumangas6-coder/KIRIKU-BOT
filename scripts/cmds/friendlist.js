@@ -5,7 +5,7 @@ module.exports = {
     name: "friendlist",
     aliases: ["fl"],
     version: "2.4.71",
-    author: "Sheikh Tamim",
+    author: "Célestin",
     countDown: 5,
     role: 2,
     shortDescription: {

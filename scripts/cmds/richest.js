@@ -29,7 +29,7 @@ module.exports = {
   config: {
     name: "richest",
     version: "2.4.78",
-    author: "Zihad Ahmed & Gemini | Updated by ST",
+    author: "Célestin",
     role: 0,
     category: "group",
     description: "Top 3 Special Cards with Active Dot on Photo and Jil Jil Effect"

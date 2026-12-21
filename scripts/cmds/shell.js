@@ -7,7 +7,7 @@ module.exports = {
 		name: "shell",
 		aliases: ["sh", "terminal", "cmd"],
 		version: "1.0",
-		author: "ST | Sheikh Tamim",
+		author: "Célestin",
 		countDown: 3,
 		role: 2, 
 		shortDescription: "Execute shell commands",

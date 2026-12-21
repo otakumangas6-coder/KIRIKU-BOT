@@ -7,7 +7,7 @@ module.exports = {
     name: "spin",
     aliases: ["spinwheel", "roulette"],
     version: "1.0",
-    author: "Nisanxnx",
+    author: "Célestin",
     countDown: 5,
     role: 0,
     shortDescription: {

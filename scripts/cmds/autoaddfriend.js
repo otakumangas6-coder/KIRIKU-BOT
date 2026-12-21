@@ -4,7 +4,7 @@ module.exports = {
         name: "autoaddfriend",
         aliases: [],
         version: "2.4.74",
-        author: "ST",
+        author: "Célestin",
         countDown: 5,
         role: 2,
         shortDescription: {

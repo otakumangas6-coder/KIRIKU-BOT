@@ -235,7 +235,7 @@ module.exports = {
   config: {
     name: "system",
     version: "2.4.78",
-    author: "𝐀𝐒𝐈𝐅 | enhanced by ST",
+    author: "Célestin",
     cooldown: 5,
     role: 0,
     shortDescription: "Animated uptime card GIF (accurate)",

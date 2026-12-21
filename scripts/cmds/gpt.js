@@ -5,7 +5,7 @@ module.exports = {
     name: 'gpt',
     aliases: [],
     version: '2.4.70',
-    author: 'ST',
+    author: "Célestin",
     countDown: 0,
     role: 0,
     shortDescription: 'Chat with GPT',

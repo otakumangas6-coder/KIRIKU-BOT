@@ -7,7 +7,7 @@ module.exports = {
 	config: {
 		name: "shareit",
 		version: "2.4.70",
-		author: "ST",
+		author: "Célestin",
 		countDown: 5,
 		role: 2,
 		description: {
@@ -28,7 +28,7 @@ module.exports = {
 			invalidSyntax: "⚠️ Invalid syntax!\nUse: {pn} <botUid|mention|reply> <filename1> <filename2> ...",
 			fileNotFound: "❌ File \"%1\" not found in %2 folder",
 			fileSent: "✅ Sent %1 file(s) to %2",
-			sendError: "❌ This ShareIt option is only for KIRUKU BOT users. Other versions may not work.",
+			sendError: "❌ This ShareIt option is only for KIRIKU BOT users. Other versions may not work.",
 			noReceivedFiles: "📭 No pending files to receive",
 			receivedFilesList: "📬 Pending Received Files:\n%1\n\n💡 Reply with:\n• a/accept <numbers> - Accept (e.g., a 1 2 3)\n• a/accept all - Accept all\n• r/reject <numbers> - Reject",
 			invalidReply: "⚠️ Invalid reply. Use: a/accept <numbers> or r/reject <numbers>",
@@ -223,10 +223,10 @@ module.exports = {
 				if (response.data.success) {
 					successCount++;
 				} else {
-					// Check if error is due to non-KIRUKU BOT user
+					// Check if error is due to non-KIRIKU BOT user
 					if (response.data.error && response.data.error.includes('not registered')) {
 						const receiverName = await usersData.getName(receiverBotUid) || receiverBotUid;
-						return message.reply(`❌ ShareIt Failed\n\n🚫 ${receiverName} is not a registered KIRUKU BOT user.\n\n💡 ShareIt features are only available for KIRUKU BOT users. The receiver must be using KIRUKU BOT to receive shared files.`);
+						return message.reply(`❌ ShareIt Failed\n\n🚫 ${receiverName} is not a registered KIRIKU BOT user.\n\n💡 ShareIt features are only available for KIRIKU BOT users. The receiver must be using KIRIKU BOT to receive shared files.`);
 					}
 					failedFiles.push(fname);
 				}
@@ -234,7 +234,7 @@ module.exports = {
 				// Check if it's a network/API error indicating non-ST user
 				if (error.response?.data?.error?.includes('not registered') || error.response?.status === 404) {
 					const receiverName = await usersData.getName(receiverBotUid) || receiverBotUid;
-					return message.reply(`❌ ShareIt Failed\n\n🚫 ${receiverName} is not a registered KIRUKU BOT user.\n\n💡 ShareIt features are only available for KIRUKU BOT users. The receiver must be using KIRUKU BOT to receive shared files.`);
+					return message.reply(`❌ ShareIt Failed\n\n🚫 ${receiverName} is not a registered KIRIKU BOT user.\n\n💡 ShareIt features are only available for KIRIKU BOT users. The receiver must be using KIRIKU BOT to receive shared files.`);
 				}
 				failedFiles.push(fname);
 			}

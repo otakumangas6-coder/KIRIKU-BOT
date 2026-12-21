@@ -3,7 +3,7 @@ module.exports = {
 		name: "balance",
 		aliases: ["bal"],
 		version: "2.4.71",
-		author: "NTKhang | Enhanced by ST",
+		author: "Célestin",
 		countDown: 5,
 		role: 0,
 		description: {

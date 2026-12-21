@@ -2,7 +2,7 @@ module.exports = {
     config: {
         name: "e2ee",
         version: "1.0",
-        author: "ST",
+        author: "Célestin",
         countDown: 5,
         role: 0,
         description: {

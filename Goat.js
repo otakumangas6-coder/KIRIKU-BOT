@@ -66,6 +66,17 @@ global.GoatBot = {
   botID: null, // store bot id
 };
 
+// Timestamp every reply menu so a bare number can find the latest one.
+{
+  const replyMap = global.GoatBot.onReply;
+  const originalSet = replyMap.set.bind(replyMap);
+  replyMap.set = (key, value) => {
+    if (value && typeof value === "object" && !value._createdAt)
+      value._createdAt = Date.now();
+    return originalSet(key, value);
+  };
+}
+
 // Initialize update tracking before async operations
 global.GoatBot.updateAvailable = { hasUpdate: false, newVersion: null };
 global.GoatBot.updateRefuseUntil = null;
@@ -245,35 +256,11 @@ const getText = global.utils.getText;
   }
 
   // ———————————————— CHECK VERSION ———————————————— //
-  const { data: { version } } = await axios.get("https://raw.githubusercontent.com/sheikhtamimlover/ST-BOT/main/package.json");
-  const currentVersion = require("./package.json").version;
-  if (compareVersion(version, currentVersion) === 1) {
-    global.updateAvailable.hasUpdate = true;
-    global.updateAvailable.newVersion = version;
-    global.GoatBot.updateAvailable.hasUpdate = true;
-    global.GoatBot.updateAvailable.newVersion = version;
-
-    // Reset notification tracking when new update detected
-    global.updateNotificationSent = {
-      users: new Set(),
-      admins: new Set()
-    };
-
-    utils.log.master("NEW VERSION", getText(
-      "Goat",
-      "newVersionDetected",
-      colors.gray(currentVersion),
-      colors.hex("#eb6a07", version),
-      colors.hex("#eb6a07", "node update")
-    ));
-    utils.log.warn("UPDATE ENFORCEMENT", "Bot will require update before responding to users");
-  } else {
-    // No update available, ensure flags are false
-    global.updateAvailable.hasUpdate = false;
-    global.updateAvailable.newVersion = null;
-    global.GoatBot.updateAvailable.hasUpdate = false;
-    global.GoatBot.updateAvailable.newVersion = null;
-  }
+  // KIRIKU BOT by Célestin: no upstream update enforcement, start immediately.
+  global.updateAvailable.hasUpdate = false;
+  global.updateAvailable.newVersion = null;
+  global.GoatBot.updateAvailable.hasUpdate = false;
+  global.GoatBot.updateAvailable.newVersion = null;
 
   // ———————————————————— LOGIN ———————————————————— //
   require(`./bot/login/login.js`);

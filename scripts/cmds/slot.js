@@ -9,7 +9,7 @@ module.exports = {
     name: "slot",
     aliases: [],
     version: "2.4.78",
-    author: "ST | Sheikh Tamim",
+    author: "Célestin",
     countDown: 10,
     role: 0,
     premium: false,

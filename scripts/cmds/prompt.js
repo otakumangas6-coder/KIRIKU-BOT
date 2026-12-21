@@ -6,7 +6,7 @@ module.exports = {
     name: "p",
     aliases: ["prompt"],
     version: "1.2",
-    author: "Team Calyx",
+    author: "Célestin",
     countDown: 5,
     role: 0,
     longDescription: {

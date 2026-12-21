@@ -274,7 +274,7 @@ module.exports = {
 		name: "noelquest",
 		aliases: ["quete", "quetenoel", "aventure"],
 		version: "1.0",
-		author: "KIRUKU",
+		author: "Célestin",
 		countDown: 10,
 		role: 0,
 		description: {

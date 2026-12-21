@@ -5,7 +5,7 @@ module.exports = {
 		name: "typing",
 		aliases: [],
 		version: "2.4.78",
-		author: "ST | Sheikh Tamim",
+		author: "Célestin",
 		countDown: 5,
 		role: 2,
 		description: "Manage typing indicator for bot messages",

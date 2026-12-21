@@ -758,7 +758,7 @@ class STAgent {
     const userData = global.db?.allUserData?.find(u => String(u.userID) === senderID);
     const senderName = userData?.name || senderID;
     const threadName = threadData?.threadName || threadData?.name || threadID;
-    const botName = global.GoatBot?.botName || "KIRUKU BOT";
+    const botName = global.GoatBot?.botName || "KIRIKU BOT";
     const prefix = global.GoatBot?.config?.prefix || "!";
     const loadedCmds = Array.from(global.GoatBot?.commands?.keys?.() || []).sort().join(", ");
 
@@ -796,7 +796,7 @@ class STAgent {
 
   commandConventions() {
     return [
-      "KIRUKU BOT command/event conventions:",
+      "KIRIKU BOT command/event conventions:",
       "- Command files live in scripts/cmds/*.js. Event command files live in scripts/events/*.js.",
       "- Every module uses CommonJS: module.exports = { config: {...}, ST/onStart: async function(params) {...} }.",
       "- config.name, config.category, and ST or onStart are required. role: 0 user, 1 group admin, 2 bot admin.",
@@ -1696,7 +1696,7 @@ class STAgent {
       this.baseSystemPrompt(),
       await this.projectContext(),
       "",
-      `Generate one complete KIRUKU BOT ${itemType} file.`,
+      `Generate one complete KIRIKU BOT ${itemType} file.`,
       `The file/config name must be exactly "${finalName}".`,
       "Return only JavaScript source code, no markdown, no explanation.",
       "Use CommonJS module.exports. The code must load in this project.",
@@ -1727,7 +1727,7 @@ class STAgent {
       this.baseSystemPrompt(),
       await this.projectContext([`scripts/${folder}/${ensureJsFileName(fileName)}`]),
       "",
-      "Fix the provided KIRUKU BOT module.",
+      "Fix the provided KIRIKU BOT module.",
       "Return the full corrected JavaScript file only. No markdown, no explanation.",
       "Keep module.exports, config.name, command/event behavior, and project conventions unless the user asks to change them."
     ].join("\n");
@@ -1838,7 +1838,7 @@ class STAgent {
     const system = [
       this.baseSystemPrompt(),
       this.commandConventions(),
-      "Repair this generated KIRUKU BOT module after the loader failed.",
+      "Repair this generated KIRIKU BOT module after the loader failed.",
       "Return only the full corrected JavaScript file. No markdown.",
       `The config.name must be exactly "${baseName}".`
     ].join("\n");

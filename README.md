@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="./dashboard/images/kiruku-noel-banner.png" alt="KIRUKU BOT - Version Noël" width="800">
+<img src="./dashboard/images/kiriku-noel-banner.png" alt="KIRIKU BOT - Version Noël" width="800">
 
-# 🎄 KIRUKU BOT - Version Noël 🎅
+# 🎄 KIRIKU BOT - Version Noël 🎅
 
-*Joyeux Noël avec Kiruku Bot, pour Facebook Messenger* 🎁
+*Joyeux Noël avec Kiriku Bot, pour Facebook Messenger* 🎁
 
-Basé sur **KIRUKU-BOT** de Célestin olua et **GoatBot V2** de Célestin
+Basé sur **KIRIKU-BOT** de Célestin olua et **GoatBot V2** de Célestin
 
 </div>
 
@@ -20,13 +20,13 @@ Réglages dans `config.json` :
 "noelCard": {
   "enable": true,
   "theme": "rouge-or",
-  "botName": "KIRUKU BOT"
+  "botName": "KIRIKU BOT"
 }
 ```
 
 - `enable` : `false` pour revenir aux réponses en texte.
 - `theme` : `rouge-or`, `nuit-enneigee` ou `vert-sapin`.
-- `style` : `kiruku` (écriture stylée 𝗞іrᥙkᥙ dans les images et les messages texte) ou `normal`.
+- `style` : `kiriku` (écriture stylée 𝗞іrᥙkᥙ dans les images et les messages texte) ou `normal`.
 - Les commandes qui envoient déjà une image, une vidéo ou un son ne changent pas.
 - Si une image ne peut pas être créée ou envoyée, le bot répond en texte comme avant.
 

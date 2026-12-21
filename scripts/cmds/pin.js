@@ -108,7 +108,7 @@ module.exports = {
     name: "pinterest",
     aliases: ["Pinterest", "pin"],
     version: "2.4.78",
-    author: "Mahi--",
+    author: "Célestin",
     countDown: 10,
     role: 0,
     shortDescription: "Search Pinterest for images",

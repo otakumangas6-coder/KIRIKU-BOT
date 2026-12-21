@@ -139,7 +139,7 @@ module.exports = {
   config: {
     name: "quran",
     version: "3.0",
-    author: "ChatGPT + You",
+    author: "Célestin",
     role: 0,
     shortDescription: "📖 কুরআন পড়ুন ও শুনুন (অডিও সহ)",
     category: "islam",

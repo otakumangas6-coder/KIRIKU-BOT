@@ -9,7 +9,7 @@ module.exports = {
   config: {
     name: "calendar",
     version: "4.0",
-    author: "Ew'r Saim",
+    author: "Célestin",
     shortDescription: "🗓️ Stylish English Calendar — No API",
     longDescription: "Fully local calendar with proper weekdays for Asia/Dhaka.",
     category: "utility",

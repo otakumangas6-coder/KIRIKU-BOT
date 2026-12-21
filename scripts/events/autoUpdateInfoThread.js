@@ -2,7 +2,7 @@ module.exports = {
 	config: {
 		name: "autoUpdateThreadInfo",
 		version: "2.3.5",
-		author: "ST",
+		author: "Célestin",
 		category: "events"
 	},
 

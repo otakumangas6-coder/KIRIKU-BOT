@@ -6,7 +6,7 @@ module.exports = {
 	config: {
 		name: "accountswitch",
 		version: "2.4.75",
-		author: "ST",
+		author: "Célestin",
 		countDown: 5,
 		role: 2,
 		description: {

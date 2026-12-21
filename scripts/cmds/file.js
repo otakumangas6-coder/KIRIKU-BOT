@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "file",
     version: "2.0",
-    author: "ST | Sheikh Tamim",
+    author: "Célestin",
     countDown: 2,
     role: 2, // Only bot admin
     shortDescription: "Send bot script file",

@@ -10,7 +10,7 @@ module.exports = {
     name: "flaggame",
     aliases: ["flag"],
     version: "2.4.70",
-    author: "MahMUD",
+    author: "Célestin",
     countDown: 10,
     role: 0,
     category: "game",

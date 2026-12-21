@@ -7,7 +7,7 @@ module.exports = {
 		name: "adminonly",
 		aliases: ["adonly", "onlyad", "onlyadmin"],
 		version: "2.4.73",
-		author: "NTKhang Enhanced by Sheikh Tamim",
+		author: "Célestin",
 		countDown: 5,
 		role: 2,
 		description: {

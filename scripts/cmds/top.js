@@ -5,7 +5,7 @@ module.exports = {
     name: "top",
     aliases: ["rich", "leaderboard", "coinstop"],
     version: "1.0",
-    author: "Nisanxnx",
+    author: "Célestin",
     countDown: 5,
     role: 0,
     shortDescription: "Top 10 richest users",

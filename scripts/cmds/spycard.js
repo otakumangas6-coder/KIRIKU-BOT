@@ -36,7 +36,7 @@ module.exports = {
   config: {
     name: "spycard",
     version: "2.4.78",
-    author: " Asif | Updated by ST",
+    author: "Célestin",
     countDown: 3,
     role: 0,
     shortDescription: { en: "Show animated rank card" },

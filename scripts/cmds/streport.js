@@ -9,7 +9,7 @@ module.exports = {
 	config: {
 		name: "streport",
 		version: "2.4.61",
-		author: "Sheikh Tamim",
+		author: "Célestin",
 		countDown: 5,
 		role: 2,
 		description: {

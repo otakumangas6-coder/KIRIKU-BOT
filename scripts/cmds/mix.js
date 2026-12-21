@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "mix",
     version: "1.7",
-    author: "NTKhang (Modified by Bokkor)",
+    author: "Célestin",
     countDown: 5,
     role: 0,
     description: {

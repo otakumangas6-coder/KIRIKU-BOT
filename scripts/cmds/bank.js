@@ -6,11 +6,11 @@ module.exports = {
 		name: "bank",
 		aliases: [],
 		version: "2.4.71",
-		author: "ST BOT",
+		author: "Célestin",
 		countDown: 5,
 		role: 0,
 		description: {
-			en: "KIRUKU BOT Banking System - Complete banking solution with loans, investments, games, and more"
+			en: "KIRIKU BOT Banking System - Complete banking solution with loans, investments, games, and more"
 		},
 		category: "economy",
 		guide: {

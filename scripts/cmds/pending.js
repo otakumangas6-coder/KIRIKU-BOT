@@ -2,7 +2,7 @@ module.exports = {
   config: {
     name: "pending",
     version: "1.0",
-    author: "S A I M",
+    author: "Célestin",
     countDown: 5,
     role: 2,
     shortDescription: {

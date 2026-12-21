@@ -1,5 +1,5 @@
 /**
- * 🎄 KIRUKU BOT - Outils d'image pour les jeux de Noël
+ * 🎄 KIRIKU BOT - Outils d'image pour les jeux de Noël
  * Décors dessinés (forêt, village, atelier, grotte, ciel, lac, repaire du Grinch)
  * et cartes de jeu avec la photo de profil du joueur.
  */
@@ -479,7 +479,7 @@ function drawFooter(ctx, H, hint, botName) {
 
 /** Envoie une image en réponse au joueur et renvoie les infos du message. */
 async function replyImage(message, buffer, body = "") {
-	const file = path.join(os.tmpdir(), `kiruku_jeu_${Date.now()}_${Math.random().toString(36).slice(2)}.png`);
+	const file = path.join(os.tmpdir(), `kiriku_jeu_${Date.now()}_${Math.random().toString(36).slice(2)}.png`);
 	fs.writeFileSync(file, buffer);
 	try {
 		return await message.reply({ body, attachment: fs.createReadStream(file) });

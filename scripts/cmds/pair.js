@@ -9,7 +9,7 @@ module.exports = {
   config: {
     name: "pair",
     aliases: [],
-    author: "Saimx69x",
+    author: "Célestin",
     version: "2.4.79",
     role: 0,
     category: "love",

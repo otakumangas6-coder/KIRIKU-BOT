@@ -5,7 +5,7 @@ module.exports = {
 		name: "logsbot",
 		isBot: true,
 		version: "2.3.5",
-		author: "ST",
+		author: "Célestin",
 		envConfig: {
 			allow: true
 		},

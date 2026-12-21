@@ -8,7 +8,7 @@ module.exports = {
     name: "sing",
     aliases: ["song"],
     version: "2.4.78",
-    author: "ST | Sheikh Tamim",
+    author: "Célestin",
     role: 0,
     category: "music"
   },

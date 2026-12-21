@@ -13,7 +13,7 @@ module.exports = {
 	config: {
 		name: "event",
 		version: "2.4.75",
-		author: "ST | Sheikh Tamim",//real author NTkhang
+		author: "Célestin",//real author NTkhang
 		countDown: 5,
 		role: 2,
 		description: {

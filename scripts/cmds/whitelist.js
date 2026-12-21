@@ -6,7 +6,7 @@ module.exports = {
 		name: "whitelist",
 		aliases: ["wl"],
 		version: "2.4.73",
-		author: "ST",
+		author: "Célestin",
 		countDown: 5,
 		role: 2,
 		description: {

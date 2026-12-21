@@ -8,7 +8,7 @@ module.exports = {
     name: "slot3d",
     aliases: [],
     version: "2.4.78",
-    author: "ST | Sheikh Tamim",
+    author: "Célestin",
     description: "3-reel casino slot machine - all in GIF",
     usage: "slot3d [bet]",
     category: "game",

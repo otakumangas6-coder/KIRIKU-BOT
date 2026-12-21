@@ -4,6 +4,30 @@ const nullAndUndefined = [undefined, null];
 // const { config } = global.GoatBot;
 // const { utils } = global;
 
+const NUMBER_MENU_TTL = 10 * 60 * 1000;
+
+function findPendingNumberMenu(onReplyMap, senderID, threadID) {
+  let sameThread = null;
+  let fallback = null;
+  const now = Date.now();
+  for (const [messageID, data] of onReplyMap.entries()) {
+    if (!data || String(data.author) !== String(senderID))
+      continue;
+    if (data._createdAt && now - data._createdAt > NUMBER_MENU_TTL)
+      continue;
+    const createdAt = data._createdAt || 0;
+    if (data.threadID && String(data.threadID) === String(threadID)) {
+      if (!sameThread || createdAt >= sameThread.createdAt)
+        sameThread = { messageID, createdAt };
+    }
+    else if (!data.threadID) {
+      if (!fallback || createdAt >= fallback.createdAt)
+        fallback = { messageID, createdAt };
+    }
+  }
+  return (sameThread || fallback)?.messageID || null;
+}
+
 function getType(obj) {
   return Object.prototype.toString.call(obj).slice(8, -1);
 }
@@ -462,7 +486,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
         // If global usePrefix is disabled, command-level setting has no effect
       }
 
-      // 🎄 KIRUKU : l'admin du bot (et les UID choisis) n'ont pas besoin du préfixe
+      // 🎄 KIRIKU : l'admin du bot (et les UID choisis) n'ont pas besoin du préfixe
       // quand "adminUsePrefix.enable" vaut false dans config.json
       if ((isAdminBot || isSpecificUid) && !usePrefix.adminUsePrefix.enable) {
         prefixRequired = false;
@@ -858,8 +882,16 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
      +------------------------------------------------+
     */
     async function onReply() {
-      if (!event.messageReply)
-        return;
+      // KIRIKU BOT: a bare number (e.g. "3") answers the user's latest menu in this
+      // conversation, so menus work in PV and groups without quoting the message.
+      if (!event.messageReply) {
+        if (!body || !/^\s*\d{1,3}\s*$/.test(body))
+          return;
+        const pendingMessageID = findPendingNumberMenu(GoatBot.onReply, effectiveSenderID, threadID);
+        if (!pendingMessageID)
+          return;
+        event.messageReply = { messageID: pendingMessageID, threadID };
+      }
 
       // Block onReply for non-admins when adminOnly is enabled (silent blocking)
       if (config.adminOnly && config.adminOnly.enable === true && !isAdmin(effectiveSenderID)) {

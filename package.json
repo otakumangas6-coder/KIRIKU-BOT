@@ -1,7 +1,7 @@
 {
-  "name": "kiruku-bot",
+  "name": "kiriku-bot",
   "version": "3.0.0",
-  "description": "KIRUKU BOT, bot Messenger. Basé sur ST-BOT de Sheikh Tamim",
+  "description": "KIRIKU BOT par Célestin, bot Messenger style GoatBot v3 (base ST-BOT / GoatBot).",
   "homepage": "https://github.com/otakumangas6-coder/KIRIKU-BOT#readme",
   "bugs": {
     "url": "https://github.com/otakumangas6-coder/KIRIKU-BOT/issues"
@@ -11,8 +11,11 @@
     "url": "git+https://github.com/otakumangas6-coder/KIRIKU-BOT.git"
   },
   "license": "MIT",
-  "author": "KIRUKU",
-  "contributors": ["ST | Sheikh Tamim", "NTKhang"],
+  "author": "Célestin",
+  "contributors": [
+    "ST | Sheikh Tamim",
+    "NTKhang"
+  ],
   "main": "index.js",
   "scripts": {
     "start": "node index.js"

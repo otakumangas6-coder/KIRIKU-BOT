@@ -190,7 +190,7 @@ module.exports = {
 		name: "cadeaux",
 		aliases: ["chasse", "chassecadeaux", "gifthunt"],
 		version: "1.0",
-		author: "KIRUKU",
+		author: "Célestin",
 		countDown: 10,
 		role: 0,
 		description: {

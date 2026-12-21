@@ -8,7 +8,7 @@ module.exports = {
     config: {
         name: "dalle3",
         version: "1.1",
-        author: "Rakib Adil",
+        author: "Célestin",
         role: 0,
         description: "generate a image using dalle3 Ai",
         guide: "{pn}dalle3 <prompt>",
