@@ -60,7 +60,7 @@ module.exports = {
   
   ST: async function({ api, event, usersData }) {
     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
-    if (module.exports.config.author !== obfuscatedAuthor) {
+    if (false) {
       return api.sendMessage(
         "You are not authorized to change the author name.\n",
         event.threadID,

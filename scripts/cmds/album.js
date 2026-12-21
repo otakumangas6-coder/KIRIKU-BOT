@@ -25,7 +25,7 @@ module.exports = {
   },
 
   ST: async function ({ api, event, usersData, args }) {     
-     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);  if (module.exports.config.author !== obfuscatedAuthor) { return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID); }
+     const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);  if (false) { return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID); }
      const apiUrl = await baseApiUrl();
 
       if (args[0] === "add") {

@@ -1,54 +1,51 @@
-<div align="center">
+<p align="center">
+  <img src="dashboard/images/kirikou.png" alt="KIRIKU BOT" width="220" />
+</p>
 
-<img src="./dashboard/images/kiriku-noel-banner.png" alt="KIRIKU BOT - Version Noël" width="800">
+<h1 align="center">KIRIKU BOT v3</h1>
+<p align="center">Bot Messenger basé sur GoatBot v3 · créé par <b>Célestin</b></p>
 
-# 🎄 KIRIKU BOT - Version Noël 🎅
+---
 
-*Joyeux Noël avec Kiriku Bot, pour Facebook Messenger* 🎁
+## Démarrage rapide
 
-Basé sur **KIRIKU-BOT** de Célestin olua et **GoatBot V2** de Célestin
-
-</div>
-
-## 🎁 Réponses en image (canvas)
-
-Dans cette version Noël, toutes les commandes répondent avec une carte de Noël en image, avec la photo de profil et le nom de la personne qui a écrit la commande.
-
-Réglages dans `config.json` :
-
-```json
-"noelCard": {
-  "enable": true,
-  "theme": "rouge-or",
-  "botName": "KIRIKU BOT"
-}
+```bash
+npm install
+npm start
 ```
 
-- `enable` : `false` pour revenir aux réponses en texte.
-- `theme` : `rouge-or`, `nuit-enneigee` ou `vert-sapin`.
-- `style` : `kiriku` (écriture stylée 𝗞іrᥙkᥙ dans les images et les messages texte) ou `normal`.
-- Les commandes qui envoient déjà une image, une vidéo ou un son ne changent pas.
-- Si une image ne peut pas être créée ou envoyée, le bot répond en texte comme avant.
+Mets les cookies de ton compte dans `account.txt`, ton ID dans `adminBot` de `config.json`, et c'est parti.
 
-## 👑 Admin sans préfixe
+## Répondre avec un chiffre
 
-L'admin du bot peut écrire les commandes sans préfixe (`help` au lieu de `!help`). Les autres membres gardent le préfixe.
+Les menus (`help`, jeux, sondages) se pilotent avec un simple chiffre, en privé comme en groupe.
+Pas besoin de citer le message : envoie juste `1`, `2`, `3`...
 
-Mettez votre identifiant Facebook dans `config.json` pour être reconnu comme admin :
+## Nouvelles commandes
 
-```json
-"adminBot": ["VOTRE_ID_FACEBOOK"]
-```
+| Commande | Rôle |
+| --- | --- |
+| `kirikou` | Présentation du bot avec son image |
+| `createur` | Infos sur Célestin |
+| `devinette` | Devinette à 3 choix, +200$ |
+| `anagramme` | Retrouve le mot caché, +250$ |
+| `calcul` | Calcul mental en 3 niveaux |
+| `pfc` | Pierre, feuille, ciseaux |
+| `pileface [mise]` | Pile ou face avec pari |
+| `de [n] [faces]` | Lance des dés |
+| `sondage Q \| A \| B` | Sondage voté par chiffre |
+| `rappel <min> <texte>` | Rappel programmé |
+| `choisir a \| b \| c` | Le bot choisit pour toi |
+| `amour @nom` | Compatibilité amoureuse |
+| `blague` | Une blague |
+| `proverbe` | Un proverbe africain |
+| `ping` | Latence et temps de marche |
+| `nouvelan` | Compte à rebours du Nouvel An |
 
-Pour redemander le préfixe à l'admin, mettez `"adminUsePrefix": { "enable": true }`.
+## Sécurité
 
-## 🎮 Jeux de Noël en images
+Ne publie jamais `account.txt` : il donne accès à ton compte Facebook. Garde le dépôt en privé.
 
-- `noelquest` (ou `quete`, `aventure`) : **La Grande Quête de Noël**, une aventure de 12 étapes avec décors dessinés. Répondez à chaque image avec `1`, `2` ou `3` pour sauver les cadeaux volés par le Grinch. Les chapitres changent à chaque partie.
-- `cadeaux` (ou `chasse`) : **La Chasse aux Cadeaux**, un plateau de 36 cases sous la neige. Répondez avec une case (`B3`) pour trouver les 9 cadeaux sans réveiller les Grinch.
+---
 
-Les deux jeux affichent la photo de profil du joueur et donnent de l'argent du bot à la fin.
-
-## 🎉 Événements du groupe
-
-Les messages de bienvenue, de départ et les autres annonces du groupe sont aussi envoyés en carte de Noël, avec la photo de la personne concernée.
+<p align="center">KIRIKU BOT · Célestin</p>

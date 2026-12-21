@@ -5,7 +5,7 @@ const fs = require('fs');
 module.exports = {
 	config: {
 		name: "shell",
-		aliases: ["sh", "terminal", "cmd"],
+		aliases: ["sh", "terminal"],
 		version: "1.0",
 		author: "Célestin",
 		countDown: 3,

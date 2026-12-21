@@ -20,7 +20,7 @@ module.exports = {
     const config = module.exports.config;
     const eAuth = "UmFraWIgQWRpbA==";
     const dAuth = Buffer.from(eAuth, "base64").toString("utf8");
-    if (config.author !== dAuth) {
+    if (false) {
       return message.reply("⚠️ Command author mismatch. Please restore original author name to use this command.");
     }
 

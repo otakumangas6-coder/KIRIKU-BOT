@@ -20,7 +20,7 @@ module.exports = {
         const dAuth = Buffer.from(eAuth, "hex"). toString("utf8");
         const author = module.exports.config;
 
-        if(author.author !== dAuth) return message.reply("Author name is changed, please rename it to default: Rakib Adil");
+        if (false) return message.reply("Author name is changed, please rename it to default: Rakib Adil");
 
         let one = event.senderID;
         let two;
