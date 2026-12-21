@@ -1,7 +1,7 @@
 {
-  "name": "kiriku-bot",
+  "name": "goatbot-v3-kiriku",
   "version": "3.0.0",
-  "description": "KIRIKU BOT par Célestin, bot Messenger style GoatBot v3 (base ST-BOT / GoatBot).",
+  "description": "GOATBOT V3 · Édition KIRIKU, créé par Célestin. Bot Messenger rapide et intelligent, PV et groupes avec E2EE.",
   "homepage": "https://github.com/otakumangas6-coder/KIRIKU-BOT#readme",
   "bugs": {
     "url": "https://github.com/otakumangas6-coder/KIRIKU-BOT/issues"
@@ -12,10 +12,6 @@
   },
   "license": "MIT",
   "author": "Célestin",
-  "contributors": [
-    "ST | Sheikh Tamim",
-    "NTKhang"
-  ],
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
