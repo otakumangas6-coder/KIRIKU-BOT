@@ -74,6 +74,36 @@ function isAdmin(senderID) {
   return isVisibleAdmin || isHiddenAdmin;
 }
 
+// GOATBOT V3 (Célestin) : les stats de commandes sont accumulées en mémoire
+// puis écrites en base toutes les 30s, au lieu de 2 requêtes par message.
+const analyticsCache = { counts: {}, dirty: false, timer: null };
+function trackCommandAnalytics(commandName, globalData) {
+  analyticsCache.counts[commandName] = (analyticsCache.counts[commandName] || 0) + 1;
+  analyticsCache.dirty = true;
+  if (analyticsCache.timer)
+    return;
+  analyticsCache.timer = setTimeout(async () => {
+    analyticsCache.timer = null;
+    if (!analyticsCache.dirty)
+      return;
+    const pending = analyticsCache.counts;
+    analyticsCache.counts = {};
+    analyticsCache.dirty = false;
+    try {
+      const analytics = await globalData.get("analytics", "data", {});
+      for (const [name, count] of Object.entries(pending))
+        analytics[name] = (analytics[name] || 0) + count;
+      await globalData.set("analytics", analytics, "data");
+    }
+    catch (err) {
+      // keep the counts, they will be flushed on the next tick
+      for (const [name, count] of Object.entries(pending))
+        analyticsCache.counts[name] = (analyticsCache.counts[name] || 0) + count;
+      analyticsCache.dirty = true;
+    }
+  }, 30000);
+}
+
 function parseUnsendTime(unsendValue) {
   if (typeof unsendValue === 'number') {
     return unsendValue * 1000; // seconds to milliseconds
@@ -572,14 +602,20 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
       const time = getTime("DD/MM/YYYY HH:mm:ss");
       isUserCallCommand = true;
       try {
-        // analytics command call
-        (async () => {
-          const analytics = await globalData.get("analytics", "data", {});
-          if (!analytics[commandName])
-            analytics[commandName] = 0;
-          analytics[commandName]++;
-          await globalData.set("analytics", analytics, "data");
-        })();
+        // GOATBOT V3 (Célestin) : purge périodique des compteurs de cooldown
+        if (!client._lastCountDownPrune || dateNow - client._lastCountDownPrune > 300000) {
+          client._lastCountDownPrune = dateNow;
+          for (const cmd of Object.keys(client.countDown)) {
+            const entries = client.countDown[cmd];
+            const cd = (GoatBot.commands.get(cmd)?.config.countDown || 1) * 1000;
+            for (const uid of Object.keys(entries)) {
+              if (dateNow - entries[uid] > Math.max(cd, 3600000))
+                delete entries[uid];
+            }
+          }
+        }
+        // analytics command call (batched in memory, flushed every 30s)
+        trackCommandAnalytics(commandName, globalData);
 
         createMessageSyntaxError(commandName);
         const getText2 = createGetText2(langCode, `${process.cwd()}/languages/cmds/${langCode}.js`, prefix, command);
@@ -1139,7 +1175,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
     /*
      +------------------------------------------------+
-     |                  EVENT COMMAND                  |
+     |                  EVENT COMMAND                 |
      +------------------------------------------------+
     */
     async function handlerEvent() {
