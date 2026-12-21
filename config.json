@@ -34,7 +34,7 @@
     "botName": "KIRUKU BOT",
     "style": "kiruku"
   },
-  "prefix": "!",
+  "prefix": "/",
   "usePrefix": {
     "enable": true,
     "adminUsePrefix": {
@@ -46,7 +46,7 @@
     "enable": false,
     "ignoreCommand": []
   },
-  "adminBot": [],
+  "adminBot": [61591895887142],
   "whiteListMode": {
     "enable": false,
     "whiteListIds": [],
