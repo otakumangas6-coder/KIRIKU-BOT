@@ -10,7 +10,7 @@ module.exports = {
 		countDown: 5,
 		role: 0,
 		description: {
-			en: "ST BOT Banking System - Complete banking solution with loans, investments, games, and more"
+			en: "KIRUKU BOT Banking System - Complete banking solution with loans, investments, games, and more"
 		},
 		category: "economy",
 		guide: {

@@ -119,7 +119,7 @@ module.exports = {
         };
 
         const response = `╭─────────────────────────────────╮
-│           🤖 ST BOT STATUS           │
+│           🤖 KIRUKU BOT STATUS           │
 ╰─────────────────────────────────╯
 
 📡 Network Performance
