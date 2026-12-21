@@ -26,6 +26,7 @@ Réglages dans `config.json` :
 
 - `enable` : `false` pour revenir aux réponses en texte.
 - `theme` : `rouge-or`, `nuit-enneigee` ou `vert-sapin`.
+- `style` : `kiruku` (écriture stylée 𝗞іrᥙkᥙ dans les images et les messages texte) ou `normal`.
 - Les commandes qui envoient déjà une image, une vidéo ou un son ne changent pas.
 - Si une image ne peut pas être créée ou envoyée, le bot répond en texte comme avant.
 

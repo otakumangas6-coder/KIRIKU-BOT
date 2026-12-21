@@ -18,6 +18,7 @@ try {
 	Canvas.registerFont(path.join(FONT_DIR, "BeVietnamPro-Bold.ttf"), { family: "NoelBold" });
 	Canvas.registerFont(path.join(FONT_DIR, "BeVietnamPro-SemiBold.ttf"), { family: "NoelSemi" });
 	Canvas.registerFont(path.join(FONT_DIR, "BeVietnamPro-Regular.ttf"), { family: "NoelRegular" });
+	Canvas.registerFont(path.join(FONT_DIR, "KirukuStyle.ttf"), { family: "KirukuStyle" });
 }
 catch (e) { /* polices système utilisées à la place */ }
 
@@ -61,8 +62,47 @@ function getSettings() {
 	return {
 		enable: cfg.enable !== false,
 		theme: THEMES[cfg.theme] ? cfg.theme : "rouge-or",
-		botName: cfg.botName || "KIRUKU BOT"
+		botName: cfg.botName || "KIRUKU BOT",
+		style: cfg.style === "normal" ? "normal" : "kiruku"
 	};
+}
+
+// Écriture Kiruku : 𝗠𝗔𝗝𝗨𝗦𝗖𝗨𝗟𝗘𝗦 en gras, minuscules stylées (ᥲᑲᥴძᥱ…). Réglage : noelCard.style = "kiruku" ou "normal".
+const KIRUKU_LOWER = Array.from("ᥲᑲᥴძᥱ𝖿gһіȷkᥣmᥒ᥆⍴𝗊rs𝗍ᥙ᥎ᥕ᥊ᥡz");
+function kirukuStyle(text) {
+	if (typeof text !== "string" || getSettings().style !== "kiruku") return text;
+	// les liens restent intacts pour rester cliquables
+	return text.split(/((?:https?:\/\/|www\.)\S+)/).map((part, i) => i % 2 ? part : part.replace(/[A-Za-z]/g, c => {
+		const n = c.charCodeAt(0);
+		return n < 91 ? String.fromCodePoint(0x1D5D4 + n - 65) : KIRUKU_LOWER[n - 97];
+	})).join("");
+}
+
+/** Applique l'écriture Kiruku à un message qui part en texte (les @mentions restent valides). */
+function styleForm(form) {
+	if (getSettings().style !== "kiruku") return form;
+	if (typeof form === "string") return kirukuStyle(form);
+	if (!form || typeof form !== "object" || typeof form.body !== "string") return form;
+	const out = Object.assign({}, form, { body: kirukuStyle(form.body) });
+	if (Array.isArray(form.mentions))
+		out.mentions = form.mentions.map(m => m && typeof m.tag === "string" ? Object.assign({}, m, { tag: kirukuStyle(m.tag) }) : m);
+	return out;
+}
+
+/** Fait dessiner tout le texte d'une image avec l'écriture Kiruku. */
+function styleCtx(ctx) {
+	if (!ctx || ctx.__kiruku || getSettings().style !== "kiruku") return ctx;
+	const proto = Object.getPrototypeOf(ctx);
+	const desc = Object.getOwnPropertyDescriptor(proto, "font");
+	ctx.__kiruku = true;
+	for (const fn of ["fillText", "strokeText", "measureText"])
+		ctx[fn] = (t, ...args) => proto[fn].call(ctx, kirukuStyle(String(t)), ...args);
+	if (desc && desc.set)
+		Object.defineProperty(ctx, "font", {
+			get: () => desc.get.call(ctx),
+			set: v => desc.set.call(ctx, String(v).replace(/px\s.+$/, 'px "NoelRegular", "KirukuStyle", sans-serif'))
+		});
+	return ctx;
 }
 
 /** Rend lisibles les polices "fantaisie" (𝗴𝗿𝗮𝘀, ᴘᴇᴛɪᴛᴇꜱ ᴄᴀᴘꜱ, pleine largeur) et retire les cadres. */
@@ -494,7 +534,7 @@ async function renderCard(blocks, info, settings, page, totalPages) {
 	const bodyH = blocks.reduce((a, b) => a + b.h, 0) + 76;
 	const H = HEADER_H + bodyH + FOOTER_H + 20;
 	const canvas = Canvas.createCanvas(W, H);
-	const ctx = canvas.getContext("2d");
+	const ctx = styleCtx(canvas.getContext("2d"));
 
 	drawBackground(ctx, H, theme);
 	drawHeader(ctx, theme, settings, info);
@@ -536,7 +576,7 @@ async function renderCard(blocks, info, settings, page, totalPages) {
 /** Crée une ou plusieurs images à partir d'un texte. Renvoie null si le texte est trop long. */
 async function createCards(text, info = {}) {
 	const settings = Object.assign(getSettings(), info.settings || {});
-	const measure = Canvas.createCanvas(10, 10).getContext("2d");
+	const measure = styleCtx(Canvas.createCanvas(10, 10).getContext("2d"));
 	const blocks = measureBlocks(measure, parseBlocks(text), W - PAD * 2 - 76);
 	if (!blocks.length) return null;
 	const pages = [[]];
@@ -642,7 +682,9 @@ function rememberEvent(event) {
  */
 function patchApi(api) {
 	if (!api || typeof api.sendMessage !== "function" || api.__noelPatched) return api;
-	const original = api.sendMessage.bind(api);
+	const send = api.sendMessage.bind(api);
+	// tout ce qui part en texte (sans carte, ou si l'image échoue) utilise l'écriture Kiruku
+	const original = (form, ...args) => send(styleForm(form), ...args);
 	api.__noelPatched = true;
 	api.sendMessage = async function (form, threadID, callback, replyTo, ...rest) {
 		const replyID = typeof callback === "string" ? callback : replyTo;
@@ -672,7 +714,7 @@ function patchApi(api) {
 }
 
 module.exports = {
-	toNoelForm, createCards, parseBlocks, cleanText, rememberEvent, patchApi, THEMES,
+	toNoelForm, createCards, parseBlocks, cleanText, rememberEvent, patchApi, THEMES, kirukuStyle, styleForm, styleCtx,
 	// outils partagés avec les jeux (func/noelGames.js)
 	Canvas, getSettings, loadAvatar, loadName, wrapText, roundRect, drawBackground, drawSantaHat, fitText, rng
 };

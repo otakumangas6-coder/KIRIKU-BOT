@@ -394,7 +394,7 @@ function drawParagraph(ctx, text, x, y, width, size, color, font = "NoelRegular"
 }
 
 function measureParagraph(text, width, size, font = "NoelRegular") {
-	const ctx = Canvas.createCanvas(10, 10).getContext("2d");
+	const ctx = noelCard.styleCtx ? noelCard.styleCtx(Canvas.createCanvas(10, 10).getContext("2d")) : Canvas.createCanvas(10, 10).getContext("2d");
 	ctx.font = `${size}px "${font}", sans-serif`;
 	return wrapText(ctx, noel.cleanText(text), width, size).length * Math.round(size * 1.42);
 }
@@ -417,6 +417,7 @@ function renderStoryCard(opts) {
 
 	const canvas = Canvas.createCanvas(W, H);
 	const ctx = canvas.getContext("2d");
+	if (noelCard.styleCtx) noelCard.styleCtx(ctx);
 	drawBackground(ctx, H, theme);
 	drawScene(ctx, opts.scene, 44, 70, W - 88, sceneH);
 

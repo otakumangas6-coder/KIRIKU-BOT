@@ -15,5 +15,11 @@ global.db = { usersData: { getAvatarUrl: async () => null, getName: async () => 
   console.log(sent.map(kind).join(","), "| reply:", sent[1].reply, "| cb:", cbInfo.messageID);
   const assert = require("assert");
   assert.deepStrictEqual(sent.map(kind), ["texte", "image", "image", "texte"]);
+  // écriture Kiruku : majuscules en gras, minuscules stylées, liens et chiffres intacts
+  const { kirukuStyle } = require("./noelCard.js");
+  assert.strictEqual(sent[0].form, "𝗕᥆ᥒȷ᥆ᥙr sᥲᥒs ᥴ᥆ᥒ𝗍ᥱ᥊𝗍ᥱ");
+  assert.strictEqual(kirukuStyle("Vainqueur : 95 PV https://a.co/Xy"), "𝗩ᥲіᥒ𝗊ᥙᥱᥙr : 95 𝗣𝗩 https://a.co/Xy");
+  global.GoatBot.config.noelCard.style = "normal";
+  assert.strictEqual(kirukuStyle("Texte"), "Texte");
   console.log("OK");
 })();

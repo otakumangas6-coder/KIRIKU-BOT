@@ -31,7 +31,8 @@
   "noelCard": {
     "enable": true,
     "theme": "rouge-or",
-    "botName": "KIRUKU BOT"
+    "botName": "KIRUKU BOT",
+    "style": "kiruku"
   },
   "prefix": "!",
   "usePrefix": {
