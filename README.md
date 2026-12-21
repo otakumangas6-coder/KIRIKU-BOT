@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="./dashboard/images/kiruku-titre.gif" alt="KIRUKU" width="600">
+<img src="./dashboard/images/kiruku-noel-banner.png" alt="KIRUKU BOT - Version Noël" width="800">
 
 # 🎄 KIRUKU BOT - Version Noël 🎅
-
-<img src="./dashboard/images/kiruku-noel.gif" alt="Kiruku Noël" width="300">
 
 *Joyeux Noël avec Kiruku Bot, pour Facebook Messenger* 🎁
 
@@ -42,3 +40,14 @@ Mettez votre identifiant Facebook dans `config.json` pour être reconnu comme ad
 ```
 
 Pour redemander le préfixe à l'admin, mettez `"adminUsePrefix": { "enable": true }`.
+
+## 🎮 Jeux de Noël en images
+
+- `noelquest` (ou `quete`, `aventure`) : **La Grande Quête de Noël**, une aventure de 12 étapes avec décors dessinés. Répondez à chaque image avec `1`, `2` ou `3` pour sauver les cadeaux volés par le Grinch. Les chapitres changent à chaque partie.
+- `cadeaux` (ou `chasse`) : **La Chasse aux Cadeaux**, un plateau de 36 cases sous la neige. Répondez avec une case (`B3`) pour trouver les 9 cadeaux sans réveiller les Grinch.
+
+Les deux jeux affichent la photo de profil du joueur et donnent de l'argent du bot à la fin.
+
+## 🎉 Événements du groupe
+
+Les messages de bienvenue, de départ et les autres annonces du groupe sont aussi envoyés en carte de Noël, avec la photo de la personne concernée.
